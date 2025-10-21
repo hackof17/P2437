@@ -1,5 +1,5 @@
 #include <stdio.h>
-#define N 201
+#define N 250
 
 void Add(int *a, int *b)
 { // a+=b
@@ -15,9 +15,10 @@ void Add(int *a, int *b)
 }
 
 void Copy(int *a, int *b)
-{ // a=b;
+{ // a=b;复制的同时清楚原数组
 	int n = b[0];
-	for (int i=0; i<n+1; i++) a[i] = b[i];
+	for (int i=0; i<n+1; i++) { a[i] = b[i]; b[i] = 0; }
+	b[0] = 0;
 }
 
 void Print(int *a)
@@ -34,11 +35,11 @@ int main()
 	n = n-m+1;
 	int a[N], b[N], c[N];
 	for (int i=0; i<N; i++) { a[i] = 0; b[i] = 0; c[i] = 0;}
-	a[0] = 1; a[1] = 1;
-	for (int i=0; i<n-3; i++) {
-		Add(b, a); Copy(c, a);
+	a[0] = 1; a[1] = 1; b[0] = 1; b[1] = 1;
+	for (int i=0; i<n-2; i++) {
+		Add(c, a); Add(c, b);
 		Copy(a, b); Copy(b, c);
 	}
-	Print(a);
+	Print(b); // 结果c存到了b中, c已经被清空了
 	return 0;
 }
